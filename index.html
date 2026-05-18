@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIYA — IZZY JONES COACHING</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0A08;--card:#161008;--card2:#1C140A;--border:#2C2018;--text:#F0E8D8;--sub:#7A6A50;--terra:#C06030;--terra2:#E08040;--sand:#D4A870;--sand2:#EAC890;--cream:#F4ECD8;--dim:#120E08;--warm:#8C5A30}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;min-height:100vh}
+#loader{position:fixed;inset:0;z-index:9999;background:#0A0804;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease}
+#loader.out{opacity:0;pointer-events:none}
+.ld-home-icon{font-size:48px;margin-bottom:16px;animation:homePulse 2s ease-in-out infinite}
+@keyframes homePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.ld-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,16vw,88px);letter-spacing:6px;color:var(--sand);text-align:center;text-shadow:0 0 20px rgba(200,96,48,0.3)}
+.ld-sub{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:5px;color:var(--sub);text-align:center;margin-top:6px}
+.ld-bar-wrap{width:220px;height:3px;background:#201408;margin-top:24px;overflow:hidden}
+.ld-bar{height:100%;width:0;background:var(--terra);animation:ldBar 2s ease .3s forwards}
+@keyframes ldBar{to{width:100%}}
+.ld-pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--sand);letter-spacing:3px;margin-top:8px;text-align:center}
+header{position:relative;z-index:10;background:var(--bg);border-bottom:3px solid var(--terra)}
+.h-top{padding:8px 16px;display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);border-bottom:1px solid var(--border)}
+.h-live{color:var(--sand);display:flex;align-items:center;gap:6px}
+.h-dot{width:5px;height:5px;background:var(--terra);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-block{padding:22px 16px;background:linear-gradient(180deg,var(--card),var(--bg))}
+.home-badge{display:inline-flex;align-items:center;gap:8px;background:var(--terra);color:var(--cream);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;padding:5px 14px;margin-bottom:12px}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(62px,19vw,96px);line-height:.82;letter-spacing:4px;color:var(--sand);text-shadow:2px 2px 0 rgba(192,96,48,0.3)}
+.hero-sub{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;color:var(--sub);margin-top:8px}
+.hero-class{font-size:14px;font-weight:600;letter-spacing:2px;color:var(--terra2);margin-top:4px}
+.home-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border)}
+.hs{background:var(--card);padding:14px 8px;text-align:center;border-top:2px solid var(--terra)}
+.hs-n{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--sand2);letter-spacing:2px}
+.hs-l{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:3px}
+.tabs{display:flex;overflow-x:auto;background:var(--dim);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100}
+.tab{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--sub);padding:12px 16px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;transition:color .2s}
+.tab.on{color:var(--sand);border-color:var(--terra)}
+.tab-panel{display:none;padding:16px;animation:fi .3s ease forwards}
+.tab-panel.on{display:block}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:14px}
+.sc{background:var(--card);padding:13px 6px;text-align:center;border-top:2px solid var(--terra)}
+.sc-n{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--sand2)}
+.sc-l{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:2px}
+.coach-note{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--terra);padding:14px;margin-bottom:14px}
+.cn-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--terra2);margin-bottom:8px}
+.cn-text{font-size:14px;color:var(--sub);line-height:1.75}
+.cn-text strong{color:var(--text)}
+.training-block{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--terra);margin-bottom:10px}
+.tb-h{background:var(--card2);padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.tb-n{font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px}
+.tb-badge{background:var(--terra);color:var(--cream);font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;padding:3px 8px}
+.ex{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--dim)}
+.ex:last-child{border-bottom:none}
+.ex-chk{width:18px;height:18px;border:1px solid var(--border);border-radius:2px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:all .15s}
+.ex-chk.done{background:var(--terra);border-color:var(--terra);color:var(--cream)}
+.ex-name{flex:1;font-size:14px;font-weight:600}
+.ex-sets{font-family:'DM Mono',monospace;font-size:12px;color:var(--sub)}
+.ex-note{font-size:11px;color:var(--sub);margin-top:2px;font-weight:300}
+.macro-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:14px}
+.mc{background:var(--card);padding:12px 6px;text-align:center;border-top:2px solid var(--terra)}
+.mc-n{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--sand2)}
+.mc-l{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:2px}
+.recipe{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--terra);margin-bottom:12px}
+.rh{padding:14px;border-bottom:1px solid var(--border);background:var(--card2)}
+.rh-name{font-family:'Outfit',sans-serif;font-size:18px;font-weight:700}
+.rh-macros{display:flex;gap:12px;margin-top:8px}
+.rm{display:flex;flex-direction:column}
+.rm-n{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--sand2)}
+.rm-l{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--sub)}
+.rb{padding:14px;font-size:12px;color:var(--sub);line-height:1.75}
+.ri{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--dim);color:var(--text)}
+.ci-block{margin-bottom:16px}
+.ci-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);display:flex;justify-content:space-between;margin-bottom:8px}
+.ci-score{color:var(--sand)}
+.ci-slider{width:100%;appearance:none;height:3px;background:var(--dim);outline:none;border-radius:2px}
+.ci-slider::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:var(--terra);border-radius:50%;cursor:pointer}
+.ci-area{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;padding:12px;resize:none;outline:none;min-height:80px}
+.btn-sub{width:100%;background:var(--terra);color:var(--cream);font-family:'DM Mono',monospace;font-size:12px;letter-spacing:4px;padding:16px;border:none;cursor:pointer;margin-top:14px;transition:background .2s}
+.btn-sub:hover{background:var(--terra2)}
+</style>
+</head>
+<body>
+<div id="loader">
+  <div class="ld-home-icon">🏠</div>
+  <div class="ld-name">PRIYA</div>
+  <div class="ld-sub">izzy jones coaching · home training</div>
+  <div class="ld-bar-wrap"><div class="ld-bar"></div></div>
+  <div class="ld-pct" id="ldPct">0%</div>
+</div>
+<header>
+  <div class="h-top"><div class="h-live"><div class="h-dot"></div>IZZY JONES COACHING</div><div>HOME TRAINING · WEEK 4</div></div>
+  <div class="hero-block">
+    <div class="home-badge">🏠 HOME TRAINING · NO GYM NEEDED</div>
+    <div class="hero-name">PRIYA</div>
+    <div class="hero-sub">BIRMINGHAM · HOME TRAINING · PHASE 01</div>
+    <div class="hero-class">3 Days · Dumbbells + Bodyweight · Week 4 of 12</div>
+  </div>
+  <div class="home-stats">
+    <div class="hs"><div class="hs-n">11</div><div class="hs-l">STREAK</div></div>
+    <div class="hs"><div class="hs-n">28</div><div class="hs-l">SESSIONS</div></div>
+    <div class="hs"><div class="hs-n">-3.2kg</div><div class="hs-l">PROGRESS</div></div>
+    <div class="hs"><div class="hs-n">8</div><div class="hs-l">WKS LEFT</div></div>
+  </div>
+</header>
+<div class="tabs">
+  <div class="tab on" onclick="sw(this,'home')">home</div>
+  <div class="tab" onclick="sw(this,'training')">training</div>
+  <div class="tab" onclick="sw(this,'nutrition')">nutrition</div>
+  <div class="tab" onclick="sw(this,'recipes')">recipes</div>
+  <div class="tab" onclick="sw(this,'checkin')">check-in</div>
+</div>
+<div id="home" class="tab-panel on">
+  <div class="stat-row">
+    <div class="sc"><div class="sc-n">11</div><div class="sc-l">STREAK</div></div>
+    <div class="sc"><div class="sc-n">28</div><div class="sc-l">SESSIONS</div></div>
+    <div class="sc"><div class="sc-n">-3.2kg</div><div class="sc-l">PROGRESS</div></div>
+    <div class="sc"><div class="sc-n">8</div><div class="sc-l">WKS LEFT</div></div>
+  </div>
+  <div class="coach-note">
+    <div class="cn-lbl">IZZY NOTE</div>
+    <div class="cn-text">Priya — <strong>three and a half weeks of consistency</strong> and the body composition data shows it. You are doing this entirely from home with a set of dumbbells. That is worth noting. This week the reps increase on the lower body work.</div>
+  </div>
+</div>
+<div id="training" class="tab-panel">
+  <div class="training-block">
+    <div class="tb-h"><div><div class="tb-n">Tuesday — Full Body + Core</div><div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--sub);margin-top:2px">dumbbells + bodyweight only</div></div><div class="tb-badge">TODAY</div></div>
+    <div class="ex"><div class="ex-chk done">✓</div><div><div class="ex-name">DB Goblet Squat</div><div class="ex-note">Push knees out. Full depth.</div></div><div><div class="ex-sets">4×15</div></div></div>
+    <div class="ex"><div class="ex-chk done">✓</div><div><div class="ex-name">DB Romanian Deadlift</div><div class="ex-note">Hip hinge. Keep the back flat.</div></div><div><div class="ex-sets">3×12</div></div></div>
+    <div class="ex"><div class="ex-chk"></div><div><div class="ex-name">Push-Up</div><div class="ex-note">Knees version is fine. Chest to floor.</div></div><div><div class="ex-sets">3×max</div></div></div>
+    <div class="ex"><div class="ex-chk"></div><div><div class="ex-name">DB Bent-Over Row</div><div class="ex-note">Elbow to hip. Hold at top 1 second.</div></div><div><div class="ex-sets">3×12</div></div></div>
+    <div class="ex"><div class="ex-chk"></div><div><div class="ex-name">Plank Hold</div><div class="ex-note">Squeeze glutes. Do not let hips sag.</div></div><div><div class="ex-sets">3×40s</div></div></div>
+  </div>
+</div>
+<div id="nutrition" class="tab-panel">
+  <div class="macro-row">
+    <div class="mc"><div class="mc-n">1,650</div><div class="mc-l">CALORIES</div></div>
+    <div class="mc"><div class="mc-n">135g</div><div class="mc-l">PROTEIN</div></div>
+    <div class="mc"><div class="mc-n">155g</div><div class="mc-l">CARBS</div></div>
+    <div class="mc"><div class="mc-n">52g</div><div class="mc-l">FAT</div></div>
+  </div>
+</div>
+<div id="recipes" class="tab-panel">
+  <div class="recipe">
+    <div class="rh">
+      <div class="rh-name">Quick Spiced Chicken Wrap</div>
+      <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--sub);margin-top:4px;letter-spacing:2px">LUNCH · 420 KCAL · 10 MINUTES</div>
+      <div class="rh-macros"><div class="rm"><div class="rm-n">42g</div><div class="rm-l">Protein</div></div><div class="rm"><div class="rm-n">32g</div><div class="rm-l">Carbs</div></div><div class="rm"><div class="rm-n">12g</div><div class="rm-l">Fat</div></div></div>
+    </div>
+    <div class="rb">
+      <div class="ri"><span>Chicken breast (cooked, sliced)</span><span style="color:var(--sub)">150g</span></div>
+      <div class="ri"><span>Wholemeal wrap</span><span style="color:var(--sub)">1 large</span></div>
+      <div class="ri"><span>Cumin, paprika, Greek yoghurt, lettuce</span><span style="color:var(--sub)">pinch each, 2 tbsp</span></div>
+      <div style="margin-top:10px">Season chicken with cumin and paprika. Pan-fry or microwave if leftover from yesterday. Load into wrap with yoghurt and lettuce. Roll tight. Done in 10 minutes. Fits a lunch break perfectly.</div>
+    </div>
+  </div>
+</div>
+<div id="checkin" class="tab-panel">
+  <div style="font-size:20px;font-weight:700;margin-bottom:4px">Week 4 Check-in</div>
+  <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);margin-bottom:22px">Izzy reads every one</div>
+  <div class="ci-block"><div class="ci-lbl">Training quality <span class="ci-score" id="p1">8</span></div><input type="range" class="ci-slider" min="1" max="10" value="8" oninput="document.getElementById('p1').textContent=this.value"></div>
+  <div class="ci-block"><div class="ci-lbl">Nutrition adherence <span class="ci-score" id="p2">8</span></div><input type="range" class="ci-slider" min="1" max="10" value="8" oninput="document.getElementById('p2').textContent=this.value"></div>
+  <div class="ci-block"><div class="ci-lbl">Energy levels <span class="ci-score" id="p3">7</span></div><input type="range" class="ci-slider" min="1" max="10" value="7" oninput="document.getElementById('p3').textContent=this.value"></div>
+  <textarea class="ci-area" style="margin-top:10px" placeholder="Tell Izzy how the week went..."></textarea>
+  <button class="btn-sub">send check-in</button>
+</div>
+<script>
+let p=0;const pe=document.getElementById('ldPct');
+const iv=setInterval(()=>{p+=Math.random()*12+5;if(p>=100){p=100;clearInterval(iv);setTimeout(()=>document.getElementById('loader').classList.add('out'),500);}pe.textContent=Math.floor(p)+'%';},100);
+function sw(el,id){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));el.classList.add('on');document.getElementById(id).classList.add('on');}
+document.querySelectorAll('.ex-chk').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('done');c.textContent=c.classList.contains('done')?'✓':'';}));
+</script>
+</body>
+</html>
